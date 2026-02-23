@@ -1,0 +1,48 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Models - {{ site_setting.site_name|default:'Oberlo' }}{% endblock %}
+
+{% block content %}
+<div class="models_section layout_padding">
+  <div class="container">
+    <div class="row"><div class="col-md-12"><h1 class="models_taital">Our Model Cars</h1></div></div>
+    <div class="row">
+      {% for item in models %}
+      <div class="col-md-4 mb-4">
+        <div class="blog_img">
+          {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.title }}">
+          {% else %}
+          <img src="{% static 'images/img-1.png' %}" alt="{{ item.title }}">
+          {% endif %}
+        </div>
+        <div class="blog_box">
+          <h3 class="blog_text">{{ item.title }}</h3>
+          <p class="lorem_text">{{ item.short_description|truncatechars:120 }}</p>
+          <p class="price_text"><span style="color:#fc9d22;">Price</span> ${{ item.price }}</p>
+        </div>
+        <div class="read_bt"><a href="{{ item.get_absolute_url }}">Read More<span class="arrow_icon"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></span></a></div>
+      </div>
+      {% empty %}
+      <div class="col-md-12 text-center"><p>No models found.</p></div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <nav aria-label="Models pagination">
+      <ul class="pagination justify-content-center mt-3">
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+        {% endif %}
+        <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

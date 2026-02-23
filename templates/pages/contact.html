@@ -1,0 +1,54 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Contact - {{ site_setting.site_name|default:'Oberlo' }}{% endblock %}
+
+{% block content %}
+<div class="contact_section layout_padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h1 class="contact_taital contact_heading">Get In Touch</h1>
+      </div>
+    </div>
+    <div class="contact_section_2">
+      <div class="mail_section map_form_container">
+        <form method="post" id="contact-form" novalidate>
+          {% csrf_token %}
+          {{ form.honeypot }}
+          {{ form.name }}
+          {{ form.phone }}
+          {{ form.email }}
+          {{ form.message }}
+
+          {% if form.errors %}
+          <div class="alert alert-danger mt-3">
+            {% for field in form %}
+              {% for error in field.errors %}
+              <div>{{ error }}</div>
+              {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="map_btn_main">
+            <button type="submit" class="send_bt btn btn-warning">Send Now</button>
+            <div class="map_bt"><a href="#" id="showMap">Map</a></div>
+          </div>
+        </form>
+
+        <div class="map_main map_container">
+          <div class="map-responsive">
+            <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyA0s1a7phLN0iaD6-UE7m4qP-z21pH0eSc&amp;q=Eiffel+Tower+Paris+France" width="600" height="368" frameborder="0" style="border:0; width:100%;" allowfullscreen=""></iframe>
+            <div class="map_btn_main">
+              <div class="map_bt d-flex justify-content-center w-100 map_center"><a href="#" id="showForm">Form</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

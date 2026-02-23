@@ -1,0 +1,27 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="contact_section layout_padding">
+  <div class="container" style="max-width: 520px;">
+    <h1 class="contact_taital text-center">Login</h1>
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-warning btn-block">Sign In</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

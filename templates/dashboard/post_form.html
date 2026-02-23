@@ -1,0 +1,23 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Post Form{% endblock %}
+
+{% block content %}
+<div class="contact_section layout_padding">
+  <div class="container" style="max-width: 760px;">
+    <h1 class="contact_taital">{% if object %}Edit Post{% else %}Create Post{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data" class="mt-4">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-group"><label>Title</label>{{ form.title }}</div>
+      <div class="form-group"><label>Excerpt</label>{{ form.excerpt }}</div>
+      <div class="form-group"><label>Content</label>{{ form.content }}</div>
+      <div class="form-group"><label>Image</label>{{ form.image }}</div>
+      <div class="form-group"><label>Published At</label>{{ form.published_at }}</div>
+      <div class="form-check mb-3">{{ form.is_published }} <label class="form-check-label" for="id_is_published">Published</label></div>
+      <button type="submit" class="btn btn-warning">Save</button>
+      <a href="{% url 'main:dashboard_posts' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

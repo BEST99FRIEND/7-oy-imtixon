@@ -1,0 +1,34 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Manage Models{% endblock %}
+
+{% block content %}
+<div class="models_section layout_padding">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="models_taital">Manage Models</h1>
+      <a href="{% url 'main:dashboard_model_create' %}" class="btn btn-warning">Create Model</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Title</th><th>Price</th><th>Featured</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for item in models %}
+          <tr>
+            <td>{{ item.title }}</td>
+            <td>${{ item.price }}</td>
+            <td>{{ item.is_featured|yesno:'Yes,No' }}</td>
+            <td>
+              <a href="{% url 'main:dashboard_model_update' item.pk %}" class="btn btn-sm btn-primary">Edit</a>
+              <a href="{% url 'main:dashboard_model_delete' item.pk %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4">No models.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

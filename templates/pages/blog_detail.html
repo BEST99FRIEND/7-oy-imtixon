@@ -1,0 +1,32 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - {{ site_setting.site_name|default:'Oberlo' }}{% endblock %}
+
+{% block content %}
+<div class="blog_section layout_padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <h1 class="blog_taital">{{ post.title }}</h1>
+        {% if post.image %}
+        <div class="blog_img"><img src="{{ post.image.url }}" alt="{{ post.title }}"></div>
+        {% endif %}
+        <p class="lorem_text">{{ post.content|linebreaks }}</p>
+      </div>
+      <div class="col-md-4">
+        <h3 class="blog_text">Related Posts</h3>
+        {% for item in related_posts %}
+        <div class="blog_box mb-3">
+          <h4>{{ item.title }}</h4>
+          <p class="lorem_text">{{ item.excerpt|truncatechars:90 }}</p>
+          <a href="{{ item.get_absolute_url }}">Read more</a>
+        </div>
+        {% empty %}
+        <p>No related posts.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

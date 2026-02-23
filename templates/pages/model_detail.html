@@ -1,0 +1,44 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ model.title }} - {{ site_setting.site_name|default:'Oberlo' }}{% endblock %}
+
+{% block content %}
+<div class="models_section layout_padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        {% if model.image %}
+        <img src="{{ model.image.url }}" alt="{{ model.title }}" class="img-fluid">
+        {% else %}
+        <img src="{% static 'images/img-2.png' %}" alt="{{ model.title }}" class="img-fluid">
+        {% endif %}
+      </div>
+      <div class="col-md-6">
+        <h1 class="models_taital">{{ model.title }}</h1>
+        <p class="price_text"><span style="color:#fc9d22;">Price</span> ${{ model.price }}</p>
+        <p class="ullamco_text">{{ model.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="blog_section layout_padding">
+  <div class="container">
+    <h1 class="blog_taital">Related Models</h1>
+    <div class="row">
+      {% for item in related_models %}
+      <div class="col-md-4">
+        <div class="blog_box">
+          <h3 class="blog_text">{{ item.title }}</h3>
+          <p class="lorem_text">{{ item.short_description|truncatechars:100 }}</p>
+          <div class="read_bt"><a href="{{ item.get_absolute_url }}">View Model</a></div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-md-12 text-center"><p>No related models available.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

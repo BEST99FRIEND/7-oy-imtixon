@@ -1,0 +1,146 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - {{ site_setting.site_name|default:'Oberlo' }}{% endblock %}
+
+{% block content %}
+<div class="banner_section layout_padding">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6">
+        <div id="banner_slider" class="carousel slide" data-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="banner_taital_main">
+                <h1 class="banner_taital">{{ site_setting.hero_title|default:'New Model Cars'|linebreaksbr }}</h1>
+                <p class="banner_text">{{ site_setting.hero_subtitle|default:'Find the latest models and best deals in one place.' }}</p>
+                <div class="readmore_btn"><a href="{% url 'main:models_list' %}">Explore Models<span class="arrow_icon"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></span></a></div>
+              </div>
+            </div>
+          </div></div>
+      </div>
+      <div class="col-md-6 padding_right0">
+        <div class="banner_img"><img src="{% static 'images/banner-img.png' %}" alt="Banner"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="about_section layout_padding">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-6"><div class="about_img"><img src="{% static 'images/about-img.png' %}" alt="About"></div></div>
+      <div class="col-md-6">
+        <h3 class="about_taital">About Showroom</h3>
+        <p class="about_text">Premium car selection with verified quality, transparent pricing, and reliable support.</p>
+        <div class="readmore_btn"><a href="{% url 'main:about' %}">Read More<span class="arrow_icon"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></span></a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="models_section layout_padding">
+  <div class="container">
+    <div class="row"><div class="col-md-12"><h1 class="models_taital">Featured Models</h1></div></div>
+    {% if featured_models %}
+      {% for item in featured_models %}
+      <div class="models_section_2">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="models_img">
+              {% if item.image %}
+              <img src="{{ item.image.url }}" alt="{{ item.title }}">
+              {% else %}
+              <img src="{% static 'images/img-1.png' %}" alt="{{ item.title }}">
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h3 class="carolo_text"><span class="number_text">{{ forloop.counter|stringformat:'02d' }}</span> {{ item.title }}</h3>
+            <p class="ullamco_text">{{ item.short_description }}</p>
+            <div class="price_main">
+              <p class="price_text"><span style="color:#fc9d22;">Price</span> ${{ item.price }}</p>
+              <div class="read_btn"><a href="{{ item.get_absolute_url }}">Read More<span class="arrow_icon"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></span></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-center">No car models yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if statistics %}
+<div class="choose_section_2">
+  <div class="container">
+    <div class="row">
+      {% for stat in statistics %}
+      <div class="col-lg-3 col-sm-6">
+        <h1 class="rated_text"><span class="padding_10"><img src="{% static stat.icon %}" alt="{{ stat.label }}"></span>{{ stat.value }}</h1>
+        <p class="house_text">{{ stat.label }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="blog_section layout_padding">
+  <div class="container">
+    <div class="row"><div class="col-md-12"><h1 class="blog_taital">Featured Vehicles</h1></div></div>
+    <div class="blog_section_2">
+      <div class="row">
+        {% for post in featured_posts %}
+        <div class="col-md-4">
+          <div class="blog_img">
+            {% if post.image %}
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+            <img src="{% static 'images/img-4.png' %}" alt="{{ post.title }}">
+            {% endif %}
+          </div>
+          <div class="blog_box">
+            <h3 class="blog_text">{{ post.title }}</h3>
+            <p class="lorem_text">{{ post.excerpt|truncatechars:120 }}</p>
+          </div>
+          <div class="read_bt"><a href="{{ post.get_absolute_url }}">Read More<span class="arrow_icon"><i class="fa fa-long-arrow-right" aria-hidden="true"></i></span></a></div>
+        </div>
+        {% empty %}
+        <div class="col-md-12 text-center"><p>No blog posts yet.</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if testimonials %}
+<div class="client_section layout_padding">
+  <div class="container">
+    <div class="row"><div class="col-md-12"><h1 class="client_taital">What Clients Say</h1></div></div>
+    <div class="customer_section_2">
+      {% with t=testimonials.0 %}
+      <div class="box_main">
+        <div class="customer_main">
+          <div class="customer_left">
+            <div class="customer_img">
+              {% if t.photo %}<img src="{{ t.photo.url }}" alt="{{ t.name }}">{% else %}<img src="{% static 'images/client-img.png' %}" alt="{{ t.name }}">{% endif %}
+            </div>
+          </div>
+          <div class="customer_right">
+            <h3 class="customer_name">{{ t.name }}</h3>
+            <p class="enim_text">{{ t.content }}</p>
+            <div class="quick_icon"><img src="{% static 'images/quick-icon.png' %}" alt="Quick"></div>
+          </div>
+        </div>
+      </div>
+      {% endwith %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
+
+

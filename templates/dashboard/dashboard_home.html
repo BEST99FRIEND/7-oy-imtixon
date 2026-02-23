@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="models_section layout_padding">
+  <div class="container">
+    <h1 class="models_taital">Dashboard</h1>
+    <div class="row mt-4">
+      <div class="col-md-4 mb-3"><div class="blog_box"><h3 class="blog_text">Models</h3><p class="lorem_text">{{ models_count }}</p><a href="{% url 'main:dashboard_models' %}">Manage</a></div></div>
+      <div class="col-md-4 mb-3"><div class="blog_box"><h3 class="blog_text">Blog Posts</h3><p class="lorem_text">{{ posts_count }}</p><a href="{% url 'main:dashboard_posts' %}">Manage</a></div></div>
+      <div class="col-md-4 mb-3"><div class="blog_box"><h3 class="blog_text">Messages</h3><p class="lorem_text">{{ messages_count }}</p><a href="/admin/main/contactmessage/">View in admin</a></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

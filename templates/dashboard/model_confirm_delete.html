@@ -1,0 +1,17 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Delete Model{% endblock %}
+
+{% block content %}
+<div class="contact_section layout_padding">
+  <div class="container" style="max-width: 620px;">
+    <h1 class="contact_taital">Delete Model</h1>
+    <p class="about_text">Are you sure you want to delete "{{ object.title }}"?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Delete</button>
+      <a href="{% url 'main:dashboard_models' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

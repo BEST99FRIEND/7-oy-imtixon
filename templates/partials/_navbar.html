@@ -1,0 +1,33 @@
+﻿{% load static %}
+<header class="header_section">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg custom_nav-container">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav">
+          <li class="nav-item {% if request.path == '/' %}active{% endif %}"><a class="nav-link" href="{% url 'main:home' %}">Home</a></li>
+          <li class="nav-item {% if '/models' in request.path and '/dashboard/' not in request.path %}active{% endif %}"><a class="nav-link" href="{% url 'main:models_list' %}">Models</a></li>
+          <li class="nav-item {% if request.path == '/about/' %}active{% endif %}"><a class="nav-link" href="{% url 'main:about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link navbar-brand" href="{% url 'main:home' %}"><span><span>OB</span>{{ site_setting.site_name|default:'erlo' }}</span></a></li>
+          <li class="nav-item {% if '/blog' in request.path and '/dashboard/' not in request.path %}active{% endif %}"><a class="nav-link" href="{% url 'main:blog_list' %}">Blog</a></li>
+          <li class="nav-item {% if request.path == '/contact/' %}active{% endif %}"><a class="nav-link" href="{% url 'main:contact' %}">Contact</a></li>
+
+          {% if request.user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'main:dashboard' %}">Dashboard</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'main:logout' %}" style="display:inline;">
+              {% csrf_token %}
+              <button type="submit" class="nav-link" style="background:none;border:none;">Logout</button>
+            </form>
+          </li>
+          {% else %}
+          <li class="nav-item {% if request.path == '/login/' %}active{% endif %}"><a class="nav-link" href="{% url 'main:login' %}">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
